@@ -1,0 +1,2 @@
+minimumReleaseAgeExclude:
+  - rate-limited-fetch@0.3.0
