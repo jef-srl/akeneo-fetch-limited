@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { getRateLimitedFetch } from '../src/index';
+import { makeRateLimitedFetch } from '../src/index';
 
 // Queueing, pausing, retries and aborts are tested in rate-limited-fetch: these tests cover
 // the Akeneo preset wired into it.
@@ -35,11 +35,11 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 
-describe('getRateLimitedFetch (Akeneo)', () => {
+describe('makeRateLimitedFetch (Akeneo)', () => {
   it('waits Retry-After on 429 and retries', async () => {
     const m = mockFetch([() => tooMany('2')]);
     const onThrottle = vi.fn();
-    const f = getRateLimitedFetch({ fetch: m.fn, onThrottle });
+    const f = makeRateLimitedFetch({ fetch: m.fn, onThrottle });
     const p = f(PRODUCTS);
     await vi.advanceTimersByTimeAsync(2000);
     expect((await p).status).toBe(200);
@@ -49,7 +49,7 @@ describe('getRateLimitedFetch (Akeneo)', () => {
 
   it('backs off 1 s, 2 s, 4 s when Retry-After is missing', async () => {
     const m = mockFetch([tooMany, tooMany, tooMany]);
-    const f = getRateLimitedFetch({ fetch: m.fn });
+    const f = makeRateLimitedFetch({ fetch: m.fn });
     const p = f(PRODUCTS);
     await vi.advanceTimersByTimeAsync(7000);
     expect((await p).status).toBe(200);
@@ -59,7 +59,7 @@ describe('getRateLimitedFetch (Akeneo)', () => {
   it('uses a custom detector instead of the Akeneo one', async () => {
     const m = mockFetch([tooMany]);
     const detect = vi.fn(() => undefined);
-    const f = getRateLimitedFetch({ fetch: m.fn, detect });
+    const f = makeRateLimitedFetch({ fetch: m.fn, detect });
     expect((await f(PRODUCTS)).status).toBe(429);
     expect(detect).toHaveBeenCalledTimes(1);
   });
@@ -68,7 +68,7 @@ describe('getRateLimitedFetch (Akeneo)', () => {
     const m = mockFetch([]);
     vi.stubGlobal('fetch', m.fn);
     try {
-      expect((await getRateLimitedFetch()(PRODUCTS)).status).toBe(200);
+      expect((await makeRateLimitedFetch()(PRODUCTS)).status).toBe(200);
       expect(m.calls).toHaveLength(1);
     } finally {
       vi.unstubAllGlobals();

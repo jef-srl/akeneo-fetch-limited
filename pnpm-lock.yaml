@@ -176,8 +176,8 @@ importers:
   .:
     dependencies:
       rate-limited-fetch:
-        specifier: ^0.3.0
-        version: 0.3.0
+        specifier: ^0.4.0
+        version: 0.4.0
     devDependencies:
       '@eslint/js':
         specifier: ^10.0.1
@@ -1639,8 +1639,8 @@ packages:
   quickjs-wasi@3.7.1:
     resolution: {integrity: sha512-AvvDOUb3vKb58DvoR3CdzbstkgKyJEnIbGWSACDfN/2KoSGIGnqEVC2/7XNF4erCPs3i6sHtJO9xFWzIMb8R/Q==}
 
-  rate-limited-fetch@0.3.0:
-    resolution: {integrity: sha512-hdXFgYPe3N6CRTEyx3oQWJkcPkuTJhKB0IcJBRb2J9TLx+xsToWTPXn4QXEeIgZfQSJbNNQGWS04sZdeKJp3LQ==}
+  rate-limited-fetch@0.4.0:
+    resolution: {integrity: sha512-z3XeovLEhgBbt7UqxmVbezvFTOlAHJwt3pGd9DHLH0lTt+zWZCEXN3H+TXmo7+kuXWKtJi5T7hXX+1JKYUOBPQ==}
     engines: {node: '>=18'}
 
   rc9@3.1.0:
@@ -3331,7 +3331,7 @@ snapshots:
 
   quickjs-wasi@3.7.1: {}
 
-  rate-limited-fetch@0.3.0: {}
+  rate-limited-fetch@0.4.0: {}
 
   rc9@3.1.0:
     dependencies:
