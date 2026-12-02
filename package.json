@@ -1,6 +1,6 @@
 {
   "name": "akeneo-fetch-limited",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Tiny rate-limited fetch for the Akeneo Cloud (SaaS) APIs: concurrency limit, per-second throttle, automatic wait and retry on HTTP 429 with Retry-After or exponential backoff. Built on rate-limited-fetch. Works in browsers, Node and browser extensions.",
   "license": "MIT",
   "author": "JEF S.r.l.",
